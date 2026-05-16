@@ -1,0 +1,644 @@
+/* ----------------------------------------
+   CSS Variables
+---------------------------------------- */
+:root {
+  /* Colors */
+  --color-navy: #37496b;
+  --color-blue: #101b39;
+  --color-blue-dark: #0b5175;
+  --color-gray: #4b4f58;
+  --color-black-pg: #000000;
+  --color-white-pg-pg: #d0d8ea40;
+  --color-text: #444444;
+  --color-bg-light: #f6f8fa;
+  --color-white: #ffffffff;
+  --color-hover-light: #bde0ff;
+
+  /* Typography - Using clamp() for fluid responsive text */
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+  --font-size-base: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+  --font-size-nav: clamp(0.875rem, 0.85rem + 0.125vw, 0.9375rem);
+  --font-size-dropdown: clamp(0.8125rem, 0.8rem + 0.0625vw, 0.875rem);
+  --font-size-small: clamp(0.8125rem, 0.8rem + 0.0625vw, 0.875rem);
+  --font-size-h1: clamp(1.75rem, 1.5rem + 1.25vw, 3rem);
+  --font-size-h2: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem);
+  --font-size-h4: clamp(1.125rem, 1rem + 0.625vw, 1.375rem);
+  --font-size-slide-title: clamp(1.75rem, 1.5rem + 1.25vw, 3.125rem);
+  --font-size-slide-btn: clamp(0.875rem, 0.85rem + 0.125vw, 0.9375rem);
+  --font-size-service-title: clamp(1.125rem, 1rem + 0.625vw, 1.375rem);
+  --font-size-footer: clamp(0.875rem, 0.85rem + 0.125vw, 0.9375rem);
+  --font-size-footer-title: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 2.5rem;
+  --spacing-3xl: 3rem;
+  --spacing-4xl: 4rem;
+  --spacing-5xl: 5rem;
+
+  /* Layout */
+  --section-padding-mobile: 2.5rem 0;
+  --section-padding-desktop: 5rem 0;
+  --container-padding: 0 1rem;
+
+  /* Effects */
+  --transition: all 0.3s ease;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 0 20px rgba(0, 0, 0, 0.05);
+
+  /* Borders */
+  --border-radius: 0;
+  --border-width: 1px;
+}
+
+/* ----------------------------------------
+   Base Styles (Mobile First)
+---------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: #d0d8ea40;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+/* ----------------------------------------
+   Header & Navigation (Mobile First)
+---------------------------------------- */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: var(--spacing-md) 0;
+  transition: var(--transition);
+}
+
+.navbar .logo-img {
+  max-width: 180px;
+  height: auto;
+  object-fit: contain;
+  transition: var(--transition);
+}
+
+.navbar-nav .nav-link {
+  font-size: var(--font-size-nav);
+  font-weight: 500;
+  color: black;
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: var(--transition);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: #ecba3f !important;
+}
+
+.navbar-nav .active {
+  color: #ecba3f !important;
+}
+
+.dropdown-menu {
+  border: none;
+  border-top: 2px solid var(--color-blue);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  padding: 0;
+  min-width: 240px;
+}
+
+.dropdown-item {
+  font-size: var(--font-size-dropdown);
+  color: var(--color-text);
+  padding: 0.75rem 1.25rem;
+  border-bottom: var(--border-width) solid #f0f0f0;
+  transition: var(--transition);
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: #f8f9fa;
+  color: var(--color-blue);
+}
+
+/* ----------------------------------------
+   Hero Slider (Mobile First)
+---------------------------------------- */
+.hero {
+  margin-top: 0;
+}
+
+.carousel-item {
+  height: 450px;
+  position: relative;
+}
+
+.carousel-item .slide-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #666;
+  animation: kenBurns 5s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+.hero-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 2.5rem;
+
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  background: transparent;
+  border: 2px solid var(--color-white);
+  border-radius: 10px;
+
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.hero-btn:hover {
+  background: var(--color-black-pg);
+  color: var(--color-bg-light);
+  transform: translateY(-2px);
+}
+
+.carousel-caption {
+  background-color: #272727a2;
+  border-radius: 30px;
+  display: flex;
+    z-index: 9;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: var(--spacing-xl);
+    text-align: center;
+    z-index: 2;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+.carousel-caption .caption-box > p {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-white);
+
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.carousel-caption .caption-box {
+  position: relative;
+  z-index: 99;
+}
+.carousel-control-prev i,
+.carousel-control-next i {
+  font-size: 2.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: var(--transition);
+}
+
+.carousel-control-prev:hover i,
+.carousel-control-next:hover i {
+  color: var(--color-white-pg);
+}
+
+.carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: none;
+  transition: var(--transition);
+}
+
+.carousel-indicators button.active {
+  background-color: var(--color-white-pg);
+  transform: scale(1.1);
+}
+
+/* ----------------------------------------
+   Introduction Section (Mobile First)
+---------------------------------------- */
+.intro {
+  padding: 3.75rem 0 5rem;
+  background-color: var(--color-white-pg);
+}
+
+.intro .intro-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h4);
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.4;
+  margin-bottom: var(--spacing-sm);
+}
+
+.intro .intro-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h1);
+  font-weight: 800;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-md);
+  animation: zoomIn 1s ease-out;
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro .intro-text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-gray);
+  max-width: 1000px;
+  margin: var(--spacing-xl) auto 0;
+}
+
+/* ----------------------------------------
+   Content Sections (Mobile First)
+---------------------------------------- */
+.vision,
+.mission,
+.values {
+  background-color: var(--color-white-pg);
+}
+
+.vision {
+  padding: 0;
+}
+
+.mission {
+  padding: var(--section-padding-mobile);
+}
+
+.values {
+  padding: 20px;
+  overflow: hidden;
+}
+
+.vision h2,
+.mission h2,
+.values h2 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.3;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.vision p,
+.mission p {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-gray);
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.vision img {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.mission img {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.values ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.values ul li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-gray);
+}
+
+.values ul li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-blue);
+  border-radius: 50%;
+  margin-right: 10px;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------
+   Services Section (Mobile First)
+---------------------------------------- */
+.services {
+  padding: var(--section-padding-desktop);
+  background-color: var(--color-white-pg);
+}
+
+.services .service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  min-height: 230px;
+  text-align: center;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.services .service-card:hover {
+  transform: scale(1.05);
+}
+
+.services .service-card i {
+  font-size: 50px;
+  color: var(--color-navy);
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+
+.services .service-card:hover i {
+  color: var(--color-blue);
+}
+
+.services .service-card h4 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-service-title);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-navy);
+  margin: 0;
+  transition: var(--transition);
+}
+
+.services .service-card:hover h4 {
+  color: var(--color-blue);
+}
+
+/* ----------------------------------------
+   Footer (Mobile First)
+---------------------------------------- */
+footer {
+  font-family: var(--font-display);
+}
+
+footer .footer-main {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  padding: 30px 0 40px;
+}
+
+footer .footer-logo {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+footer .seal-wrapper {
+  /* background-color: var(--color-white); */
+  padding: 8px;
+  display: inline-block;
+}
+
+footer .seal-wrapper img {
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+footer h4 {
+  font-size: var(--font-size-footer-title);
+  font-weight: 800;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-white);
+}
+
+footer .footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer .footer-links li {
+  margin-bottom: var(--spacing-sm);
+}
+
+footer .footer-links a {
+  font-size: var(--font-size-footer);
+  font-weight: 500;
+  color: var(--color-white);
+  transition: var(--transition);
+}
+
+footer .footer-links a:hover {
+  color: var(--color-hover-light);
+}
+
+footer .footer-contact {
+  font-size: var(--font-size-footer);
+  font-weight: 500;
+  line-height: 1.4;
+  font-style: normal;
+}
+
+footer .footer-contact p {
+  margin-bottom: var(--spacing-xs);
+}
+
+footer .footer-contact a {
+  color: var(--color-white);
+  word-break: break-word;
+}
+
+footer .footer-contact a:hover {
+  color: var(--color-hover-light);
+}
+
+footer .footer-bottom {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  padding: 15px 0;
+  border-top: 0.5px solid rgb(255, 255, 255);
+}
+
+footer .copyright {
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  margin: 0;
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* ----------------------------------------
+   Media Queries (Responsive Design)
+---------------------------------------- */
+
+@media (min-width: 768px) {
+  .carousel-item {
+    height: 600px;
+  }
+
+  .carousel-control-prev i,
+  .carousel-control-next i {
+    font-size: 4rem;
+  }
+  .mission {
+    padding: 20px;
+  }
+
+  .vision h2,
+  .mission h2 {
+    text-align: left;
+  }
+
+  .vision p,
+  .mission p {
+    text-align: left;
+  }
+  .footer-logo-left {
+    position: relative;
+    left: -60px;
+  }
+  footer .footer-logo {
+    max-width: 120%;
+    width: 120%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 992px) {
+  .carousel-item .slide-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #666;
+    animation: kenBurns 5s ease-in-out infinite alternate;
+  }
+
+  .carousel-caption .caption-box > p {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .carousel-caption {
+    z-index: 9;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: var(--spacing-xl);
+    text-align: center;
+    z-index: 2;
+  }
+  .navbar .logo-img {
+    max-width: 260px;
+  }
+  .navbar {
+    background-color: transparent;
+    padding: var(--spacing-md) 0;
+    transition: var(--transition);
+  }
+  .navbar.scrolled .navbar-nav .nav-link {
+    color: var(--color-blue);
+  }
+  .navbar-nav .nav-link {
+    font-size: var(--font-size-nav);
+    font-weight: 500;
+    color: var(--color-blue);
+    padding: var(--spacing-sm) var(--spacing-md);
+    transition: var(--transition);
+  }
+}
