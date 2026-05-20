@@ -1,6 +1,10 @@
 /**
  * Sea Gull Shipping - Main JavaScript File
  * Handles all interactive functionality
+ *
+ * Copyright (c) 2026
+ * License: MIT (see LICENSE)
+ * Originally created by Mohammed Sabry (credit required)
  */
 
 (function () {

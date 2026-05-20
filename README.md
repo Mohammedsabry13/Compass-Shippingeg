@@ -1,6 +1,10 @@
 # Compass Shippingeg — Maritime Ship Agency Website
 
+⚠️ This template was originally created by Mohammed Sabry
+credit is required: github.com/Mohammedsabry13
+
 A professional multi-page corporate website for **Compass Shippingeg**, an Alexandria-based maritime shipping agency established in 2022 with over 25 years of management experience. Specialized in all types of ship agency services at all Egyptian ports.
+
 
 ## 🛠️ Tech Stack
 
